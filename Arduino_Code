@@ -1,1 +1,43 @@
+// Gas Leakage Detection System
 
+const int RED_LED = 12;
+const int GREEN_LED = 11;
+const int SENSOR_PIN = A5;
+const int BUZZER = 10;
+
+const int THRESHOLD = 250;
+
+int gasValue = 0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(RED_LED, OUTPUT);
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+  pinMode(SENSOR_PIN, INPUT);
+}
+
+void loop() {
+
+  gasValue = analogRead(SENSOR_PIN);
+
+  Serial.print("Gas Level: ");
+  Serial.println(gasValue);
+
+  if (gasValue >= THRESHOLD) {
+    digitalWrite(RED_LED, HIGH);
+    digitalWrite(GREEN_LED, LOW);
+    digitalWrite(BUZZER, HIGH);
+
+    Serial.println("ALERT: Gas Leakage Detected!");
+  } else {
+    digitalWrite(RED_LED, LOW);
+    digitalWrite(GREEN_LED, HIGH);
+    digitalWrite(BUZZER, LOW);
+
+    Serial.println("Safe Environment");
+  }
+
+  delay(1000);
+}
